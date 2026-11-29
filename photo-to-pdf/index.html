@@ -1,14 +1,17 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhotoPDF — Sınırsız Fotoğraftan PDF Oluşturucu</title>
-  <meta name="description" content="Fotoğraflarınızı kolayca PDF'e dönüştürün. Sınırsız fotoğraf, ücretsiz, hızlı ve güvenli." />
+  <title>PhotoPDF Studio — Kapsamlı PDF ve Fotoğraf Araçları</title>
+  <meta name="description" content="Fotoğraftan PDF'e, PDF birleştirme, bölme, sayfa düzenleme, PDF'ten fotoğrafa, sıkıştırma, filigran ve sayfa numarası. Ücretsiz, hızlı ve tamamen tarayıcınızda çalışır." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,212 +22,843 @@
   <!-- Header -->
   <header class="header">
     <div class="header-inner">
-      <div class="logo">
-        <div class="logo-icon">
-          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="8" width="20" height="18" rx="3" fill="url(#g1)" opacity="0.9"/>
-            <path d="M10 6h8l2 2H8L10 6z" fill="url(#g1)"/>
-            <circle cx="12" cy="17" r="5" fill="none" stroke="white" stroke-width="1.5"/>
-            <circle cx="12" cy="17" r="2" fill="white"/>
-            <rect x="18" y="12" width="12" height="16" rx="2" fill="url(#g2)"/>
-            <path d="M26 12v-1a1 1 0 0 0-1-1h-2l-2 2h5z" fill="url(#g3)"/>
-            <line x1="21" y1="18" x2="27" y2="18" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-            <line x1="21" y1="21" x2="27" y2="21" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-            <line x1="21" y1="24" x2="25" y2="24" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-            <defs>
-              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0%" stop-color="#a78bfa"/>
-                <stop offset="100%" stop-color="#7c3aed"/>
-              </linearGradient>
-              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0%" stop-color="#6d28d9"/>
-                <stop offset="100%" stop-color="#4c1d95"/>
-              </linearGradient>
-              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
-                <stop offset="0%" stop-color="#8b5cf6"/>
-                <stop offset="100%" stop-color="#5b21b6"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <span class="logo-text">Photo<span class="logo-accent">PDF</span></span>
+      <div class="header-left">
+        <a href="#top" class="logo" id="logoLink" title="Tüm Araçlar">
+          <div class="logo-icon">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="8" width="20" height="18" rx="3" fill="url(#g1)" opacity="0.9"/>
+              <path d="M10 6h8l2 2H8L10 6z" fill="url(#g1)"/>
+              <circle cx="12" cy="17" r="5" fill="none" stroke="white" stroke-width="1.5"/>
+              <circle cx="12" cy="17" r="2" fill="white"/>
+              <rect x="18" y="12" width="12" height="16" rx="2" fill="url(#g2)"/>
+              <path d="M26 12v-1a1 1 0 0 0-1-1h-2l-2 2h5z" fill="url(#g3)"/>
+              <line x1="21" y1="18" x2="27" y2="18" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="21" y1="21" x2="27" y2="21" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+              <line x1="21" y1="24" x2="25" y2="24" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#6d28d9"/>
+                  <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+                <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop offset="0%" stop-color="#8b5cf6"/>
+                  <stop offset="100%" stop-color="#5b21b6"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <span class="logo-text">Photo<span class="logo-accent">PDF</span> <span class="logo-tag">Studio</span></span>
+        </a>
       </div>
-      <div class="header-badge">
-        <span class="badge-dot"></span>
-        <span>Ücretsiz &amp; Güvenli</span>
+
+      <nav class="tool-nav" id="toolNav" aria-label="PDF Araçları">
+        <button class="nav-tab active" type="button" data-tool="photo-to-pdf">Fotoğraf → PDF</button>
+        <button class="nav-tab" type="button" data-tool="merge-pdf">Birleştir</button>
+        <button class="nav-tab" type="button" data-tool="split-pdf">Böl &amp; Ayır</button>
+        <button class="nav-tab" type="button" data-tool="organize-pdf">Düzenle</button>
+        <button class="nav-tab" type="button" data-tool="pdf-to-image">PDF → Fotoğraf</button>
+        <button class="nav-tab" type="button" data-tool="compress-pdf">Sıkıştır</button>
+        <button class="nav-tab" type="button" data-tool="watermark-pdf">Filigran &amp; No</button>
+      </nav>
+
+      <div class="header-right">
+        <button class="icon-btn" id="themeToggleBtn" type="button" title="Açık / Koyu Tema Değiştir" aria-label="Tema değiştir">
+          <svg class="icon-sun" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="icon-moon" viewBox="0 0 20 20" fill="none"><path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5 7 7 0 1 0 16.5 11.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="header-badge">
+          <span class="badge-dot"></span>
+          <span>Tarayıcıda İşlenir</span>
+        </div>
       </div>
     </div>
   </header>
 
   <!-- Main -->
-  <main class="main">
+  <main class="main" id="top">
 
-    <!-- Hero -->
+    <!-- Suite Hero & Tool Hub -->
     <section class="hero">
-      <h1 class="hero-title">
-        Fotoğraflarını <span class="gradient-text">PDF'e Dönüştür</span>
-      </h1>
-      <p class="hero-subtitle">Sınırsız fotoğraf &amp; klasör • Doğal sıralama • Tamamen ücretsiz • Hızlı &amp; Güvenli</p>
-    </section>
+      <div class="hero-top">
+        <h1 class="hero-title" id="heroTitle">
+          Her Türlü PDF İşlemi İçin <span class="gradient-text">Hepsi Bir Arada</span>
+        </h1>
+        <p class="hero-subtitle" id="heroSubtitle">
+          Fotoğraflardan ve klasörlerden PDF oluşturun; PDF birleştirin, bölün, döndürün, sıkıştırın, görsele çevirin veya filigran ekleyin — üstelik tamamen cihazınızda.
+        </p>
+      </div>
 
-    <!-- Upload Zone -->
-    <section class="upload-section">
-      <div class="upload-zone" id="uploadZone">
-        <div class="upload-icon">
-          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M32 8L20 24h8v20h8V24h8L32 8z" fill="url(#ug1)"/>
-            <path d="M8 44v8a4 4 0 0 0 4 4h40a4 4 0 0 0 4-4v-8" stroke="url(#ug1)" stroke-width="3" stroke-linecap="round"/>
-            <defs>
-              <linearGradient id="ug1" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#a78bfa"/>
-                <stop offset="100%" stop-color="#ec4899"/>
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <h2 class="upload-title">Fotoğrafları veya Klasörü Buraya Sürükle &amp; Bırak</h2>
-        <p class="upload-subtitle">veya tekli fotoğraf ya da sıralı klasör seçmek için butonları kullanın</p>
-        <div class="upload-formats">JPG • PNG • WEBP • BMP • GIF • TIFF • Klasör Desteği (1, 2, 3 … 10 doğal sıra)</div>
-        <div class="upload-actions">
-          <button class="btn btn-primary" id="selectBtn" type="button">
-            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <circle cx="7.5" cy="8.5" r="1.25" fill="currentColor"/>
-              <path d="M4.5 14l3.5-3.5 2.5 2.5 2-2 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            Fotoğraf Seç
-          </button>
-          <button class="btn btn-secondary" id="selectFolderBtn" type="button">
-            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3.6a1.5 1.5 0 0 1 1.15.54l1.1 1.32a1 1 0 0 0 .77.36H15.5A1.5 1.5 0 0 1 17 7.72V14.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9z" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            Klasör Seç
-          </button>
-        </div>
-        <input type="file" id="fileInput" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.bmp,.gif,.tif,.tiff,.avif" class="visually-hidden" />
-        <input type="file" id="folderInput" webkitdirectory class="visually-hidden" />
+      <div class="hub-bar">
+        <span class="hub-bar-label">Araç Seçin</span>
+        <button class="btn-link" id="toggleHubBtn" type="button">Kartları Gizle</button>
+      </div>
+
+      <div class="tool-hub" id="toolHub">
+        <button class="tool-card active" type="button" data-tool="photo-to-pdf" style="--tool-accent:#8b5cf6">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="14" height="14" rx="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="9" r="1.5" fill="currentColor"/><path d="M4.5 15.5l4-4 3 3 2-2 2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 10h2.5A1.5 1.5 0 0 1 21 11.5v7A1.5 1.5 0 0 1 19.5 20h-7A1.5 1.5 0 0 1 11 18.5V18" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>Fotoğraf → PDF</h3>
+            <p>Klasör, doğal sıra, kırpma &amp; tarama filtresi, ızgara düzeni</p>
+          </div>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="merge-pdf" style="--tool-accent:#ec4899">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="9" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="8" width="9" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h2M15 14h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>PDF Birleştir</h3>
+            <p>Birden fazla PDF'i sürükle-bırak ve sayfa aralığıyla birleştirin</p>
+          </div>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="split-pdf" style="--tool-accent:#f59e0b">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 4h5v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM14 4h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5V4z" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v20" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2"/></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>PDF Böl &amp; Ayır</h3>
+            <p>Görsel seçim, sayfa aralığı veya sabit adımla ayırıp ZIP indirin</p>
+          </div>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="organize-pdf" style="--tool-accent:#10b981">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="8" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.8" stroke="currentColor" stroke-width="1.8"/><path d="M17 14v6M14 17h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>PDF Düzenle</h3>
+            <p>Sayfaları sıralayın, döndürün, çoğaltın, silin veya boş sayfa ekleyin</p>
+          </div>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="pdf-to-image" style="--tool-accent:#3b82f6">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="1.5" fill="currentColor"/><path d="M7 17l3-3 2.2 2.2L14.5 14 17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>PDF → Fotoğraf</h3>
+            <p>Sayfaları yüksek çözünürlüklü JPG, PNG veya WEBP olarak çıkarın</p>
+          </div>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="compress-pdf" style="--tool-accent:#06b6d4">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v6m0 0l-3-3m3 3l3-3M12 21v-6m0 0l-3 3m3-3l3 3M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>PDF Sıkıştır</h3>
+            <p>Kalite/DPI dengesiyle dosya boyutunu küçültün ve tasarrufu görün</p>
+          </div>
+        </button>
+
+        <button class="tool-card" type="button" data-tool="watermark-pdf" style="--tool-accent:#a855f7">
+          <div class="tool-card-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M6 3h9l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.8"/><path d="M8 15l8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><text x="8" y="19" fill="currentColor" font-size="6" font-weight="700">1/N</text></svg>
+          </div>
+          <div class="tool-card-body">
+            <h3>Filigran &amp; Sayfa No</h3>
+            <p>Türkçe karakter destekli filigran ve özelleştirilebilir sayfa numarası</p>
+          </div>
+        </button>
       </div>
     </section>
 
-    <!-- Controls (shown when images are added) -->
-    <section class="controls-section" id="controlsSection" style="display:none">
-      <div class="controls-bar">
-        <div class="controls-info">
-          <div class="info-chip" id="photoCount">
-            <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="10" height="10" rx="1.5" fill="currentColor" opacity="0.3"/><rect x="5" y="1" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
-            <span id="photoCountText">0 fotoğraf</span>
+    <!-- ======================================================= -->
+    <!-- TOOL 1: FOTOĞRAF -> PDF                                 -->
+    <!-- ======================================================= -->
+    <section class="tool-panel active" id="panel-photo-to-pdf">
+      <div class="upload-section">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 8L20 24h8v20h8V24h8L32 8z" fill="url(#ug1)"/>
+              <path d="M8 44v8a4 4 0 0 0 4 4h40a4 4 0 0 0 4-4v-8" stroke="url(#ug1)" stroke-width="3" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="ug1" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+              </defs>
+            </svg>
           </div>
-          <div class="info-chip info-chip-folder" id="folderBadge" style="display:none">
-            <svg viewBox="0 0 16 16" fill="none"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.2 1.5h5A1.5 1.5 0 0 1 14 6v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12V4.5z" stroke="currentColor" stroke-width="1.3"/></svg>
-            <span id="folderBadgeText"></span>
+          <h2 class="upload-title">Fotoğrafları veya Klasörü Buraya Sürükle &amp; Bırak</h2>
+          <p class="upload-subtitle">Sıralı klasör (1, 2, 3 … 10), çoklu fotoğraf veya görsel düzenleme için seçim yapın</p>
+          <div class="upload-formats">JPG • PNG • WEBP • BMP • GIF • TIFF • Klasör Desteği • Doğal Sıralama</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="selectBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="8.5" r="1.25" fill="currentColor"/><path d="M4.5 14l3.5-3.5 2.5 2.5 2-2 3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Fotoğraf Seç
+            </button>
+            <button class="btn btn-secondary" id="selectFolderBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3.6a1.5 1.5 0 0 1 1.15.54l1.1 1.32a1 1 0 0 0 .77.36H15.5A1.5 1.5 0 0 1 17 7.72V14.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9z" stroke="currentColor" stroke-width="1.5"/></svg>
+              Klasör Seç
+            </button>
           </div>
-        </div>
-        <div class="controls-actions">
-          <button class="btn btn-ghost" id="addMoreBtn" type="button">
-            <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-            Fotoğraf Ekle
-          </button>
-          <button class="btn btn-ghost" id="addFolderBtn" type="button">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3.6a1.5 1.5 0 0 1 1.15.54l1.1 1.32a1 1 0 0 0 .77.36H15.5A1.5 1.5 0 0 1 17 7.72V14.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9z" stroke="currentColor" stroke-width="1.5"/></svg>
-            Klasör Ekle
-          </button>
-          <button class="btn btn-danger" id="clearAllBtn" type="button">
-            <svg viewBox="0 0 20 20" fill="none"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Temizle
-          </button>
+          <input type="file" id="fileInput" multiple accept="image/*,.jpg,.jpeg,.png,.webp,.bmp,.gif,.tif,.tiff,.avif" class="visually-hidden" />
+          <input type="file" id="folderInput" webkitdirectory class="visually-hidden" />
         </div>
       </div>
 
-      <!-- PDF Settings -->
-      <div class="settings-panel">
-        <h3 class="settings-title">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M10 3a7 7 0 1 0 0 14A7 7 0 0 0 10 3zM8 10h4M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          PDF Ayarları
-        </h3>
-        <div class="settings-grid">
-          <div class="setting-group">
-            <label class="setting-label" for="pageSize">Sayfa Boyutu</label>
-            <select id="pageSize" class="setting-select">
-              <option value="a4">A4 (210×297 mm)</option>
-              <option value="a3">A3 (297×420 mm)</option>
-              <option value="letter">Letter (216×279 mm)</option>
-              <option value="legal">Legal (216×356 mm)</option>
-            </select>
+      <!-- Controls -->
+      <section class="controls-section" id="controlsSection" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip" id="photoCount">
+              <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="10" height="10" rx="1.5" fill="currentColor" opacity="0.3"/><rect x="5" y="1" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span id="photoCountText">0 fotoğraf</span>
+            </div>
+            <div class="info-chip info-chip-folder" id="folderBadge" style="display:none">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.8l1.2 1.5h5A1.5 1.5 0 0 1 14 6v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 12V4.5z" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span id="folderBadgeText"></span>
+            </div>
           </div>
-          <div class="setting-group">
-            <label class="setting-label" for="pageOrientation">Yönlendirme</label>
-            <select id="pageOrientation" class="setting-select">
-              <option value="auto">Otomatik (fotoğrafa göre)</option>
-              <option value="portrait">Dikey (Portrait)</option>
-              <option value="landscape">Yatay (Landscape)</option>
-            </select>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="addMoreBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v8M6 10h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Fotoğraf Ekle
+            </button>
+            <button class="btn btn-ghost" id="addFolderBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h3.6a1.5 1.5 0 0 1 1.15.54l1.1 1.32a1 1 0 0 0 .77.36H15.5A1.5 1.5 0 0 1 17 7.72V14.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9z" stroke="currentColor" stroke-width="1.5"/></svg>
+              Klasör Ekle
+            </button>
+            <button class="btn btn-ghost" id="rotateAllLeftBtn" type="button" title="Tümünü 90° sola döndür">↺ Hepsini Döndür</button>
+            <button class="btn btn-ghost" id="rotateAllRightBtn" type="button" title="Tümünü 90° sağa döndür">↻ Hepsini Döndür</button>
+            <button class="btn btn-ghost" id="docFilterAllBtn" type="button" title="Not/belge fotoğrafları için net tarama filtresi uygula">✨ Belge Tarama Modu</button>
+            <button class="btn btn-danger" id="clearAllBtn" type="button">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Temizle
+            </button>
           </div>
-          <div class="setting-group">
-            <label class="setting-label" for="imageQuality">Görüntü Kalitesi</label>
-            <select id="imageQuality" class="setting-select">
-              <option value="1.0">En Yüksek (Büyük Dosya)</option>
-              <option value="0.9" selected>Yüksek (Önerilen)</option>
-              <option value="0.7">Orta</option>
-              <option value="0.5">Düşük (Küçük Dosya)</option>
-            </select>
-          </div>
-          <div class="setting-group">
-            <label class="setting-label" for="imageFit">Görüntü Yerleşimi</label>
-            <select id="imageFit" class="setting-select">
-              <option value="fit">Sayfaya Sığdır</option>
-              <option value="fill">Sayfayı Doldur</option>
-              <option value="center">Ortala (kenar boşluklu)</option>
-            </select>
-          </div>
-          <div class="setting-group">
-            <label class="setting-label" for="pdfFilename">Dosya Adı</label>
-            <input type="text" id="pdfFilename" class="setting-input" value="fotograf-pdf" placeholder="dosya-adi" />
-          </div>
-          <div class="setting-group">
-            <label class="setting-label" for="bgColor">Arka Plan Rengi</label>
-            <div class="color-row">
-              <input type="color" id="bgColor" class="setting-color" value="#ffffff" />
-              <span class="color-label" id="colorLabel">#ffffff</span>
+        </div>
+
+        <!-- PDF Settings -->
+        <div class="settings-panel">
+          <h3 class="settings-title">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M10 3a7 7 0 1 0 0 14A7 7 0 0 0 10 3zM8 10h4M10 8v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            PDF Sayfa ve Düzen Ayarları
+          </h3>
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label" for="pageSize">Sayfa Boyutu</label>
+              <select id="pageSize" class="setting-select">
+                <option value="a4">A4 (210×297 mm)</option>
+                <option value="a3">A3 (297×420 mm)</option>
+                <option value="a5">A5 (148×210 mm)</option>
+                <option value="letter">Letter (216×279 mm)</option>
+                <option value="legal">Legal (216×356 mm)</option>
+                <option value="fit-image">Fotoğraf Boyutuna Göre (Tam Sayfa)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="pageOrientation">Yönlendirme</label>
+              <select id="pageOrientation" class="setting-select">
+                <option value="auto">Otomatik (fotoğrafa göre)</option>
+                <option value="portrait">Dikey (Portrait)</option>
+                <option value="landscape">Yatay (Landscape)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="photosPerPage">Sayfa Başına Fotoğraf</label>
+              <select id="photosPerPage" class="setting-select">
+                <option value="1" selected>1 Fotoğraf / Sayfa</option>
+                <option value="2">2 Fotoğraf / Sayfa</option>
+                <option value="4">4 Fotoğraf / Sayfa (2×2)</option>
+                <option value="6">6 Fotoğraf / Sayfa (2×3)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="pageMargin">Kenar Boşluğu</label>
+              <select id="pageMargin" class="setting-select">
+                <option value="0" selected>Yok (0 mm)</option>
+                <option value="8">Küçük (8 mm)</option>
+                <option value="15">Orta (15 mm)</option>
+                <option value="25">Büyük (25 mm)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="imageFit">Görüntü Yerleşimi</label>
+              <select id="imageFit" class="setting-select">
+                <option value="fit" selected>Oranı Koru &amp; Sığdır</option>
+                <option value="fill">Hücreyi Doldur (Kırpabilir)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="imageQuality">Görüntü Kalitesi</label>
+              <select id="imageQuality" class="setting-select">
+                <option value="1.0">En Yüksek (Büyük Dosya)</option>
+                <option value="0.9" selected>Yüksek (Önerilen)</option>
+                <option value="0.7">Orta (Dengeli)</option>
+                <option value="0.5">Düşük (Küçük Dosya)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="pdfFilename">Dosya Adı</label>
+              <input type="text" id="pdfFilename" class="setting-input" value="fotograf-pdf" placeholder="dosya-adi" />
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="bgColor">Arka Plan Rengi</label>
+              <div class="color-row">
+                <input type="color" id="bgColor" class="setting-color" value="#ffffff" />
+                <span class="color-label" id="colorLabel">#ffffff</span>
+                <div class="swatch-row" id="bgSwatches">
+                  <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="Beyaz"></button>
+                  <button type="button" class="swatch" data-color="#f8fafc" style="background:#f8fafc" title="Açık Gri"></button>
+                  <button type="button" class="swatch" data-color="#111827" style="background:#111827" title="Koyu"></button>
+                  <button type="button" class="swatch" data-color="#000000" style="background:#000000" title="Siyah"></button>
+                </div>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="pageNumberFormat">Sayfa Numarası</label>
+              <div class="inline-check-row">
+                <input type="checkbox" id="addPageNumbers" class="setting-check" />
+                <select id="pageNumberFormat" class="setting-select">
+                  <option value="slash">1 / 10 (Alt Orta)</option>
+                  <option value="plain">1, 2, 3 (Alt Sağ)</option>
+                  <option value="label">Sayfa 1 (Alt Orta)</option>
+                </select>
+              </div>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="photoWatermarkText">Opsiyonel Filigran</label>
+              <input type="text" id="photoWatermarkText" class="setting-input" placeholder="Örn: GİZLİ / TASLAK (boş bırakılabilir)" />
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Preview Grid -->
-    <section class="preview-section" id="previewSection" style="display:none">
-      <div class="preview-header">
-        <h3 class="preview-title">Fotoğraf Önizleme</h3>
-        <div class="preview-tools">
-          <div class="sort-control">
-            <label class="sort-label" for="sortOrder">Sıralama:</label>
-            <select id="sortOrder" class="setting-select sort-select">
-              <option value="natural-asc" selected>Doğal Sıra (1 → 2 → 10)</option>
-              <option value="natural-desc">Ters Doğal Sıra (10 → 2 → 1)</option>
-              <option value="date-asc">Tarih (Eski → Yeni)</option>
-              <option value="date-desc">Tarih (Yeni → Eski)</option>
-              <option value="manual">Özel Sıra (Sürükle-Bırak)</option>
-            </select>
+      <!-- Preview Grid -->
+      <section class="preview-section" id="previewSection" style="display:none">
+        <div class="preview-header">
+          <h3 class="preview-title">Fotoğraf Önizleme</h3>
+          <div class="preview-tools">
+            <div class="sort-control">
+              <label class="sort-label" for="sortOrder">Sıralama:</label>
+              <select id="sortOrder" class="setting-select sort-select">
+                <option value="natural-asc" selected>Doğal Sıra (1 → 2 → 10)</option>
+                <option value="natural-desc">Ters Doğal Sıra (10 → 2 → 1)</option>
+                <option value="date-asc">Tarih (Eski → Yeni)</option>
+                <option value="date-desc">Tarih (Yeni → Eski)</option>
+                <option value="size-desc">Boyut (Büyük → Küçük)</option>
+                <option value="manual">Özel Sıra (Sürükle-Bırak)</option>
+              </select>
+            </div>
+            <span class="preview-hint">
+              <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L3 8l5 6 5-6-5-6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sırala, döndür veya düzenle
+            </span>
           </div>
-          <span class="preview-hint">
-            <svg viewBox="0 0 16 16" fill="none"><path d="M8 2L3 8l5 6 5-6-5-6z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Sıralamak için sürükle-bırak
-          </span>
         </div>
-      </div>
-      <div class="photo-grid" id="photoGrid"></div>
+        <div class="photo-grid" id="photoGrid"></div>
+      </section>
+
+      <!-- Convert Button -->
+      <section class="convert-section" id="convertSection" style="display:none">
+        <div class="convert-card">
+          <div class="convert-info" id="convertInfo">
+            <span id="convertPhotoCount">0 fotoğraf</span> → <strong id="convertPageEstimate">0 sayfa PDF</strong> hazır
+          </div>
+          <button class="btn btn-convert" id="convertBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="2"/><path d="M9 15l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            PDF Oluştur &amp; İndir
+          </button>
+        </div>
+      </section>
     </section>
 
-    <!-- Convert Button -->
-    <section class="convert-section" id="convertSection" style="display:none">
-      <div class="convert-card">
-        <div class="convert-info" id="convertInfo">
-          <span id="convertPhotoCount">0 fotoğraf</span> hazır
+    <!-- ======================================================= -->
+    <!-- TOOL 2: PDF BİRLEŞTİR                                   -->
+    <!-- ======================================================= -->
+    <section class="tool-panel" id="panel-merge-pdf">
+      <div class="upload-section">
+        <div class="upload-zone" id="mergeDropZone">
+          <div class="upload-icon tool-tint-pink">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="10" y="12" width="24" height="32" rx="4" stroke="currentColor" stroke-width="3"/><rect x="30" y="20" width="24" height="32" rx="4" stroke="currentColor" stroke-width="3"/><path d="M17 24h10M37 32h10M37 38h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </div>
+          <h2 class="upload-title">Birleştirilecek PDF Dosyalarını Sürükle &amp; Bırak</h2>
+          <p class="upload-subtitle">Birden fazla PDF'i seçin, sıralayın ve isterseniz her dosya için sayfa aralığı belirleyin</p>
+          <div class="upload-formats">PDF Dosyaları • Sayfa Aralığı Filtresi • Sürükle-Bırak Sıralama</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="mergeSelectBtn" type="button">PDF Dosyaları Seç</button>
+          </div>
+          <input type="file" id="mergeFileInput" multiple accept="application/pdf,.pdf" class="visually-hidden" />
         </div>
-        <button class="btn btn-convert" id="convertBtn">
-          <svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z" stroke="currentColor" stroke-width="2"/><path d="M14 2v6h6" stroke="currentColor" stroke-width="2"/><path d="M9 15l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          PDF Oluştur &amp; İndir
-        </button>
+      </div>
+
+      <div id="mergeWorkspace" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip"><span id="mergeCountText">0 PDF • 0 sayfa</span></div>
+          </div>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="mergeAddMoreBtn" type="button">+ PDF Ekle</button>
+            <button class="btn btn-ghost" id="mergeSortBtn" type="button">Ada Göre Sırala</button>
+            <button class="btn btn-danger" id="mergeClearBtn" type="button">Temizle</button>
+          </div>
+        </div>
+
+        <div class="merge-list" id="mergeList"></div>
+
+        <div class="settings-panel">
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label" for="mergeFilename">Çıktı Dosya Adı</label>
+              <input type="text" id="mergeFilename" class="setting-input" value="birlestirilmis-pdf" />
+            </div>
+          </div>
+        </div>
+
+        <div class="convert-section">
+          <div class="convert-card">
+            <button class="btn btn-convert" id="mergeBtn" type="button">PDF'leri Birleştir &amp; İndir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TOOL 3: PDF BÖL & AYIR                                  -->
+    <!-- ======================================================= -->
+    <section class="tool-panel" id="panel-split-pdf">
+      <div class="upload-section" id="splitUploadWrap">
+        <div class="upload-zone" id="splitDropZone">
+          <div class="upload-icon tool-tint-amber">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M14 10h14v44H14a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4zM36 10h14a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4H36V10z" stroke="currentColor" stroke-width="3"/><path d="M32 4v56" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4"/></svg>
+          </div>
+          <h2 class="upload-title">Bölmek İstediğiniz PDF'i Sürükle &amp; Bırak</h2>
+          <p class="upload-subtitle">Sayfaları görsel olarak seçip çıkarın, aralık girin veya her N sayfada bir bölün</p>
+          <div class="upload-formats">Tekli PDF • Görsel Sayfa Seçimi • Aralıklarla Bölme • ZIP İndirme</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="splitSelectBtn" type="button">PDF Seç</button>
+          </div>
+          <input type="file" id="splitFileInput" accept="application/pdf,.pdf" class="visually-hidden" />
+        </div>
+      </div>
+
+      <div id="splitWorkspace" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip"><span id="splitFileInfo">dosya.pdf</span></div>
+            <div class="info-chip info-chip-folder"><span id="splitSelectedInfo">0 sayfa seçili</span></div>
+          </div>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="splitChangeBtn" type="button">Başka PDF Seç</button>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="mode-tabs" id="splitModeTabs">
+            <button class="mode-tab active" type="button" data-split-mode="visual">Görsel Seçim</button>
+            <button class="mode-tab" type="button" data-split-mode="ranges">Sayfa Aralığı (1-3, 5)</button>
+            <button class="mode-tab" type="button" data-split-mode="fixed">Her N Sayfada Böl</button>
+          </div>
+
+          <div class="split-mode-body" id="splitModeVisual">
+            <div class="inline-actions-wrap">
+              <button class="btn btn-ghost btn-sm" id="splitSelectAllBtn" type="button">Tümünü Seç</button>
+              <button class="btn btn-ghost btn-sm" id="splitClearSelBtn" type="button">Seçimi Temizle</button>
+              <button class="btn btn-ghost btn-sm" id="splitOddBtn" type="button">Tek Sayfalar</button>
+              <button class="btn btn-ghost btn-sm" id="splitEvenBtn" type="button">Çift Sayfalar</button>
+              <select id="splitOutputMode" class="setting-select compact-select">
+                <option value="single">Seçili Sayfaları Tek PDF Yap</option>
+                <option value="zip">Her Sayfayı Ayrı PDF (ZIP)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="split-mode-body" id="splitModeRanges" style="display:none">
+            <div class="settings-grid">
+              <div class="setting-group">
+                <label class="setting-label" for="splitRangeInput">Sayfa Aralıkları (virgülle ayırın)</label>
+                <input type="text" id="splitRangeInput" class="setting-input" placeholder="Örn: 1-3, 4-6, 8" />
+              </div>
+              <div class="setting-group">
+                <label class="setting-label" for="splitRangeMerge">Çıktı Şekli</label>
+                <select id="splitRangeMerge" class="setting-select">
+                  <option value="separate">Her Aralığı Ayrı PDF (ZIP)</option>
+                  <option value="merged">Hepsini Tek PDF'te Birleştir</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-mode-body" id="splitModeFixed" style="display:none">
+            <div class="settings-grid">
+              <div class="setting-group">
+                <label class="setting-label" for="splitEveryN">Kaç Sayfada Bir Bölünsün?</label>
+                <input type="number" id="splitEveryN" class="setting-input" min="1" value="1" />
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-grid" style="margin-top:16px">
+            <div class="setting-group">
+              <label class="setting-label" for="splitFilename">Çıktı Adı</label>
+              <input type="text" id="splitFilename" class="setting-input" value="bolunmus-pdf" />
+            </div>
+          </div>
+        </div>
+
+        <div class="page-thumb-grid" id="splitPageGrid" style="margin-top:20px"></div>
+
+        <div class="convert-section" style="margin-top:24px">
+          <div class="convert-card">
+            <button class="btn btn-convert" id="splitBtn" type="button">PDF'i Böl &amp; İndir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TOOL 4: PDF DÜZENLE (SIRALA, DÖNDÜR, SİL, ÇOĞALT)       -->
+    <!-- ======================================================= -->
+    <section class="tool-panel" id="panel-organize-pdf">
+      <div class="upload-section">
+        <div class="upload-zone" id="organizeDropZone">
+          <div class="upload-icon tool-tint-green">
+            <svg viewBox="0 0 64 64" fill="none"><rect x="10" y="10" width="18" height="20" rx="3" stroke="currentColor" stroke-width="3"/><rect x="36" y="10" width="18" height="20" rx="3" stroke="currentColor" stroke-width="3"/><rect x="10" y="36" width="18" height="20" rx="3" stroke="currentColor" stroke-width="3"/><path d="M45 38v16M37 46h16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h2 class="upload-title">Düzenlenecek PDF Dosyalarını Sürükle &amp; Bırak</h2>
+          <p class="upload-subtitle">Tüm sayfaları tek tek görün; sürükleyip sıralayın, 90° döndürün, çoğaltın veya silin</p>
+          <div class="upload-formats">Çoklu PDF Desteği • Sayfa Bazlı Döndürme • Boş Sayfa Ekleme • Çoğaltma</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="organizeSelectBtn" type="button">PDF Seç</button>
+          </div>
+          <input type="file" id="organizeFileInput" multiple accept="application/pdf,.pdf" class="visually-hidden" />
+        </div>
+      </div>
+
+      <div id="organizeWorkspace" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip"><span id="organizePageCount">0 sayfa</span></div>
+          </div>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="organizeAddMoreBtn" type="button">+ PDF Ekle</button>
+            <button class="btn btn-ghost" id="organizeRotateLeftAll" type="button">↺ Tümünü Döndür</button>
+            <button class="btn btn-ghost" id="organizeRotateRightAll" type="button">↻ Tümünü Döndür</button>
+            <button class="btn btn-ghost" id="organizeReverseBtn" type="button">⇅ Ters Sırala</button>
+            <button class="btn btn-ghost" id="organizeAddBlankBtn" type="button">+ Boş Sayfa</button>
+            <button class="btn btn-danger" id="organizeClearBtn" type="button">Temizle</button>
+          </div>
+        </div>
+
+        <div class="page-thumb-grid" id="organizePageGrid"></div>
+
+        <div class="settings-panel" style="margin-top:20px">
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label" for="organizeFilename">Çıktı Dosya Adı</label>
+              <input type="text" id="organizeFilename" class="setting-input" value="duzenlenmis-pdf" />
+            </div>
+          </div>
+        </div>
+
+        <div class="convert-section" style="margin-top:24px">
+          <div class="convert-card">
+            <button class="btn btn-convert" id="organizeBtn" type="button">Düzenlenmiş PDF'i Kaydet &amp; İndir</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TOOL 5: PDF -> FOTOĞRAF                                 -->
+    <!-- ======================================================= -->
+    <section class="tool-panel" id="panel-pdf-to-image">
+      <div class="upload-section" id="p2iUploadWrap">
+        <div class="upload-zone" id="p2iDropZone">
+          <div class="upload-icon tool-tint-blue">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M16 8h24l12 12v32a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" stroke="currentColor" stroke-width="3"/><circle cx="26" cy="30" r="4" fill="currentColor"/><path d="M18 46l9-9 6 6 5-5 8 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="upload-title">Görsele Çevrilecek PDF'i Sürükle &amp; Bırak</h2>
+          <p class="upload-subtitle">PDF sayfalarını yüksek çözünürlüklü JPG, PNG veya WEBP resimlerine dönüştürün</p>
+          <div class="upload-formats">JPG • PNG • WEBP • 1× / 2× / 3× Çözünürlük • Toplu ZIP İndirme</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="p2iSelectBtn" type="button">PDF Seç</button>
+          </div>
+          <input type="file" id="p2iFileInput" accept="application/pdf,.pdf" class="visually-hidden" />
+        </div>
+      </div>
+
+      <div id="p2iWorkspace" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip"><span id="p2iFileInfo">dosya.pdf</span></div>
+          </div>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="p2iSelectAllBtn" type="button">Tümünü Seç</button>
+            <button class="btn btn-ghost" id="p2iClearSelBtn" type="button">Seçimi Kaldır</button>
+            <button class="btn btn-ghost" id="p2iChangeBtn" type="button">Başka PDF Seç</button>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label" for="p2iFormat">Çıktı Formatı</label>
+              <select id="p2iFormat" class="setting-select">
+                <option value="image/jpeg" selected>JPG (Küçük Boyut)</option>
+                <option value="image/png">PNG (Kayıpsız)</option>
+                <option value="image/webp">WEBP (Modern)</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="p2iScale">Çözünürlük</label>
+              <select id="p2iScale" class="setting-select">
+                <option value="1">Standart (1×)</option>
+                <option value="2" selected>Yüksek (2× Önerilen)</option>
+                <option value="3">Ultra HD (3×)</option>
+              </select>
+            </div>
+            <div class="setting-group" id="p2iQualityGroup">
+              <label class="setting-label" for="p2iQuality">Görsel Kalitesi</label>
+              <select id="p2iQuality" class="setting-select">
+                <option value="0.95">Çok Yüksek (%95)</option>
+                <option value="0.88" selected>Yüksek (%88)</option>
+                <option value="0.72">Orta (%72)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-thumb-grid" id="p2iPageGrid" style="margin-top:20px"></div>
+
+        <div class="convert-section" style="margin-top:24px">
+          <div class="convert-card">
+            <button class="btn btn-convert" id="p2iConvertBtn" type="button">Seçili Sayfaları Fotoğrafa Çevir</button>
+          </div>
+        </div>
+
+        <div id="p2iResults" style="display:none; margin-top:24px">
+          <div class="controls-bar">
+            <h3 class="preview-title">Oluşturulan Fotoğraflar</h3>
+            <button class="btn btn-primary" id="p2iDownloadZipBtn" type="button">Tümünü ZIP Olarak İndir</button>
+          </div>
+          <div class="photo-grid" id="p2iResultGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TOOL 6: PDF SIKIŞTIR                                    -->
+    <!-- ======================================================= -->
+    <section class="tool-panel" id="panel-compress-pdf">
+      <div class="upload-section" id="compressUploadWrap">
+        <div class="upload-zone" id="compressDropZone">
+          <div class="upload-icon tool-tint-cyan">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M32 10v16m0 0l-8-8m8 8l8-8M32 54V38m0 0l-8 8m8-8l8 8M10 32h44" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h2 class="upload-title">Sıkıştırılacak PDF Dosyasını Sürükle &amp; Bırak</h2>
+          <p class="upload-subtitle">Özellikle tarama ve fotoğraf ağırlıklı PDF'lerin boyutunu kalite ayarıyla küçültün</p>
+          <div class="upload-formats">Hazır Sıkıştırma Seviyeleri • Özel DPI/Kalite • Anlık Boyut Karşılaştırması</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="compressSelectBtn" type="button">PDF Seç</button>
+          </div>
+          <input type="file" id="compressFileInput" accept="application/pdf,.pdf" class="visually-hidden" />
+        </div>
+      </div>
+
+      <div id="compressWorkspace" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip"><span id="compressFileInfo">dosya.pdf</span></div>
+          </div>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="compressChangeBtn" type="button">Başka PDF Seç</button>
+          </div>
+        </div>
+
+        <div class="settings-panel">
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label class="setting-label" for="compressPreset">Sıkıştırma Seviyesi</label>
+              <select id="compressPreset" class="setting-select">
+                <option value="extreme">Maksimum Sıkıştırma (En Küçük Boyut)</option>
+                <option value="recommended" selected>Önerilen (Dengeli Kalite &amp; Boyut)</option>
+                <option value="low">Düşük Sıkıştırma (Yüksek Netlik)</option>
+                <option value="custom">Özel Ayar</option>
+              </select>
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="compressFilename">Çıktı Dosya Adı</label>
+              <input type="text" id="compressFilename" class="setting-input" value="sikistirilmis-pdf" />
+            </div>
+          </div>
+
+          <div class="settings-grid" id="compressCustomControls" style="display:none; margin-top:16px">
+            <div class="setting-group">
+              <label class="setting-label" for="compressScale">Çözünürlük Ölçeği: <span id="compressScaleVal">1.5×</span></label>
+              <input type="range" id="compressScale" min="0.7" max="2.5" step="0.1" value="1.5" class="setting-range" />
+            </div>
+            <div class="setting-group">
+              <label class="setting-label" for="compressQuality">JPEG Kalitesi: <span id="compressQualityVal">%75</span></label>
+              <input type="range" id="compressQuality" min="25" max="95" step="5" value="75" class="setting-range" />
+            </div>
+          </div>
+        </div>
+
+        <div class="convert-section" style="margin-top:24px">
+          <div class="convert-card">
+            <button class="btn btn-convert" id="compressBtn" type="button">PDF'i Sıkıştır</button>
+          </div>
+        </div>
+
+        <div class="compress-result-card" id="compressResultCard" style="display:none">
+          <div class="compress-metrics">
+            <div class="metric-box">
+              <span class="metric-label">Önceki Boyut</span>
+              <strong id="compressBeforeSize">0 MB</strong>
+            </div>
+            <div class="metric-arrow">→</div>
+            <div class="metric-box">
+              <span class="metric-label">Yeni Boyut</span>
+              <strong id="compressAfterSize">0 MB</strong>
+            </div>
+            <div class="savings-pill" id="compressSavingsBadge">%0 tasarruf</div>
+          </div>
+          <button class="btn btn-primary" id="compressDownloadBtn" type="button">Sıkıştırılmış PDF'i İndir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TOOL 7: FİLİGRAN & SAYFA NUMARASI                       -->
+    <!-- ======================================================= -->
+    <section class="tool-panel" id="panel-watermark-pdf">
+      <div class="upload-section" id="wmUploadWrap">
+        <div class="upload-zone" id="wmDropZone">
+          <div class="upload-icon tool-tint-purple">
+            <svg viewBox="0 0 64 64" fill="none"><path d="M16 8h24l12 12v32a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" stroke="currentColor" stroke-width="3"/><path d="M20 40l24-16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+          <h2 class="upload-title">Filigran veya Sayfa Numarası Eklenecek PDF'i Bırakın</h2>
+          <p class="upload-subtitle">Canlı önizleme ile Türkçe metin filigranı ve sayfa numarası ekleyin</p>
+          <div class="upload-formats">Türkçe Karakter Desteği • Şeffaflık &amp; Açı • 6 Konumda Sayfa Numarası</div>
+          <div class="upload-actions">
+            <button class="btn btn-primary" id="wmSelectBtn" type="button">PDF Seç</button>
+          </div>
+          <input type="file" id="wmFileInput" accept="application/pdf,.pdf" class="visually-hidden" />
+        </div>
+      </div>
+
+      <div id="wmWorkspace" style="display:none">
+        <div class="controls-bar">
+          <div class="controls-info">
+            <div class="info-chip"><span id="wmFileInfo">dosya.pdf</span></div>
+          </div>
+          <div class="controls-actions">
+            <button class="btn btn-ghost" id="wmChangeBtn" type="button">Başka PDF Seç</button>
+          </div>
+        </div>
+
+        <div class="wm-layout">
+          <div class="settings-panel">
+            <div class="wm-section">
+              <label class="wm-toggle">
+                <input type="checkbox" id="wmEnableText" checked />
+                <span>Metin Filigranı Ekle</span>
+              </label>
+              <div class="settings-grid" style="margin-top:12px">
+                <div class="setting-group">
+                  <label class="setting-label" for="wmText">Filigran Metni</label>
+                  <input type="text" id="wmText" class="setting-input" value="GİZLİDİR" />
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmPosition">Yerleşim</label>
+                  <select id="wmPosition" class="setting-select">
+                    <option value="center" selected>Orta</option>
+                    <option value="tile">Tüm Sayfaya Döşe</option>
+                    <option value="top">Üst Orta</option>
+                    <option value="bottom">Alt Orta</option>
+                  </select>
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmOpacity">Şeffaflık: <span id="wmOpacityVal">%25</span></label>
+                  <input type="range" id="wmOpacity" min="5" max="85" step="5" value="25" class="setting-range" />
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmAngle">Açı</label>
+                  <select id="wmAngle" class="setting-select">
+                    <option value="-45" selected>-45° (Çapraz)</option>
+                    <option value="0">0° (Yatay)</option>
+                    <option value="45">45° (Ters Çapraz)</option>
+                  </select>
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmFontSize">Yazı Boyutu</label>
+                  <input type="number" id="wmFontSize" class="setting-input" min="12" max="120" value="44" />
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmColor">Renk</label>
+                  <input type="color" id="wmColor" class="setting-color" value="#7c3aed" />
+                </div>
+              </div>
+            </div>
+
+            <hr class="wm-divider" />
+
+            <div class="wm-section">
+              <label class="wm-toggle">
+                <input type="checkbox" id="wmEnableNumbers" checked />
+                <span>Sayfa Numarası Ekle</span>
+              </label>
+              <div class="settings-grid" style="margin-top:12px">
+                <div class="setting-group">
+                  <label class="setting-label" for="wmNumFormat">Biçim</label>
+                  <select id="wmNumFormat" class="setting-select">
+                    <option value="slash" selected>1 / N</option>
+                    <option value="plain">1, 2, 3</option>
+                    <option value="sayfa">Sayfa 1 / N</option>
+                  </select>
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmNumPosition">Konum</label>
+                  <select id="wmNumPosition" class="setting-select">
+                    <option value="bottom-center" selected>Alt Orta</option>
+                    <option value="bottom-right">Alt Sağ</option>
+                    <option value="bottom-left">Alt Sol</option>
+                    <option value="top-center">Üst Orta</option>
+                    <option value="top-right">Üst Sağ</option>
+                    <option value="top-left">Üst Sol</option>
+                  </select>
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmNumStart">Başlangıç Numarası</label>
+                  <input type="number" id="wmNumStart" class="setting-input" min="1" value="1" />
+                </div>
+                <div class="setting-group">
+                  <label class="setting-label" for="wmNumColor">Numara Rengi</label>
+                  <input type="color" id="wmNumColor" class="setting-color" value="#1f2937" />
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-grid" style="margin-top:16px">
+              <div class="setting-group">
+                <label class="setting-label" for="wmFilename">Çıktı Dosya Adı</label>
+                <input type="text" id="wmFilename" class="setting-input" value="filigranli-pdf" />
+              </div>
+            </div>
+          </div>
+
+          <div class="wm-preview-box">
+            <span class="setting-label">1. Sayfa Canlı Önizleme</span>
+            <canvas id="wmPreviewCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="convert-section" style="margin-top:24px">
+          <div class="convert-card">
+            <button class="btn btn-convert" id="wmApplyBtn" type="button">Uygula &amp; PDF İndir</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -242,28 +876,78 @@
             </defs>
           </svg>
         </div>
-        <h3 class="progress-title">PDF Oluşturuluyor...</h3>
+        <h3 class="progress-title">İşleniyor...</h3>
         <div class="progress-bar-wrap">
           <div class="progress-bar" id="progressBar"></div>
         </div>
-        <p class="progress-text" id="progressText">Fotoğraflar işleniyor...</p>
+        <p class="progress-text" id="progressText">Hazırlanıyor...</p>
       </div>
     </div>
 
   </main>
+
+  <!-- Image Editor Modal -->
+  <div class="modal-overlay" id="imageEditorModal" style="display:none">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Fotoğrafı Düzenle</h3>
+        <button class="icon-btn" id="editorCloseBtn" type="button" aria-label="Kapat">✕</button>
+      </div>
+      <div class="editor-body">
+        <div class="editor-canvas-wrap">
+          <canvas id="editorCanvas"></canvas>
+        </div>
+        <div class="editor-controls">
+          <div class="editor-btn-row">
+            <button class="btn btn-ghost btn-sm" id="editorRotateLeft" type="button">↺ 90° Sol</button>
+            <button class="btn btn-ghost btn-sm" id="editorRotateRight" type="button">↻ 90° Sağ</button>
+            <button class="btn btn-ghost btn-sm" id="editorFlipH" type="button">⇄ Yatay Çevir</button>
+            <button class="btn btn-ghost btn-sm" id="editorFlipV" type="button">⇅ Dikey Çevir</button>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="editorFilterPreset">Hazır Filtre</label>
+            <select id="editorFilterPreset" class="setting-select">
+              <option value="none">Orijinal</option>
+              <option value="doc">Belge / Tarama (Net Siyah-Beyaz)</option>
+              <option value="grayscale">Gri Tonlama</option>
+              <option value="vivid">Canlı Renk</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="editorBrightness">Parlaklık: <span id="editorBrightnessVal">%100</span></label>
+            <input type="range" id="editorBrightness" min="50" max="170" value="100" class="setting-range" />
+          </div>
+          <div class="setting-group">
+            <label class="setting-label" for="editorContrast">Kontrast: <span id="editorContrastVal">%100</span></label>
+            <input type="range" id="editorContrast" min="50" max="220" value="100" class="setting-range" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="editorResetBtn" type="button">Sıfırla</button>
+        <div class="modal-footer-right">
+          <button class="btn btn-ghost" id="editorCancelBtn" type="button">İptal</button>
+          <button class="btn btn-primary" id="editorSaveBtn" type="button">Değişiklikleri Kaydet</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast"></div>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" style="display:none">
-    <button class="lightbox-close" id="lightboxClose">✕</button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev">‹</button>
+    <button class="lightbox-close" id="lightboxClose" type="button">✕</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button">‹</button>
     <img class="lightbox-img" id="lightboxImg" src="" alt="preview" />
-    <button class="lightbox-nav lightbox-next" id="lightboxNext">›</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button">›</button>
     <div class="lightbox-counter" id="lightboxCounter"></div>
   </div>
 
+  <script src="js/core.js"></script>
+  <script src="js/photo-to-pdf.js"></script>
+  <script src="js/pdf-tools.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
