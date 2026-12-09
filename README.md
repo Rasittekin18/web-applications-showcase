@@ -4,9 +4,10 @@
 ### Curated Frontend & Full-Stack Projects Monorepo
 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18.x-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![React](https://img.shields.io/badge/React-19.x-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
 [![Vite](https://img.shields.io/badge/Vite-Bundler-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-Unit_Tests-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![License](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](LICENSE)
 
 <br/>
@@ -30,7 +31,7 @@ Her proje kendi alt klasöründe tüm kaynak kodları, bileşenleri ve stil dosy
 | # | Proje Adı | Açıklama | Teknoloji Yığını | Klasör Linki |
 | :-: | :--- | :--- | :--- | :-: |
 | 01 | **LearnLanguage App** | İnteraktif alıştırmalar, kelime kartları, günlük tutma ve ilerleme takip modülleri sunan modern dil öğrenme platformu. | React 19, TypeScript, Vite, Vitest, Firebase Auth/Firestore | [`/learnlanguage`](./learnlanguage) |
-| 02 | **Photo to PDF Converter** | Kullanıcı fotoğraflarını hiçbir sunucuya göndermeden, tamamen istemci tarafında (tarayıcıda) yüksek çözünürlüklü PDF dokümanlarına dönüştüren yerel araç. | Vanilla JavaScript, HTML5 Canvas, jsPDF, CSS3 | [`/photo-to-pdf`](./photo-to-pdf) |
+| 02 | **PhotoPDF Studio (`photo-to-pdf`)** | Sunucuya dosya yüklemeden tamamen tarayıcıda çalışan 7 araçlı PDF stüdyosu: Fotoğraf → PDF (doğal sayısal sıralama ve belge tarama modu), PDF Birleştir, Böl & Ayır, Düzenle, PDF → Fotoğraf, Sıkıştır ve Türkçe Filigran/Sayfa Numarası. | Vanilla JavaScript, HTML5 Canvas, jsPDF, pdf-lib, PDF.js, JSZip | [`/photo-to-pdf`](./photo-to-pdf) |
 | 03 | **Planner & Habit Tracker** | Günlük, haftalık ve yıllık hedeflerin takip edildiği, ruh hali günlüğü, grafiksel analiz panelleri, çoklu tema/JSON yedekleme, Misafir Modu ve bulut senkronizasyonu içeren kişisel gelişim planlayıcısı. | HTML5, CSS3, Vanilla JS, Canvas API, Firebase Auth / Firestore | [`/planner-app`](./planner-app) · [`Showcase`](./planner-app-showcase) |
 
 ---
@@ -50,6 +51,7 @@ cd web-applications-showcase
 cd learnlanguage
 npm install
 npm run dev
+# Birim testleri çalıştırma: npm test
 ```
 
 #### Photo to PDF & Planner App (Statik Web)
@@ -64,10 +66,10 @@ python -m http.server 8000
 
 ## Kullanılan Teknolojiler
 
-- **Frontend Kütüphaneleri & Diller:** React 18, TypeScript, JavaScript (ES6+), HTML5, CSS3
-- **Derleme Araçları:** Vite
+- **Frontend Kütüphaneleri & Diller:** React 19, TypeScript, JavaScript (ES6+), HTML5, CSS3
+- **Derleme & Test Araçları:** Vite, Vitest
 - **Bulut & Kimlik Doğrulama:** Firebase (Authentication, Firestore)
-- **Doküman & Medya:** jsPDF, HTML Canvas API
+- **Doküman & Medya:** jsPDF, pdf-lib, PDF.js, JSZip, HTML Canvas API
 
 ---
 
