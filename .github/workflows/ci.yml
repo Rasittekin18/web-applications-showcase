@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  learnlanguage:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: learnlanguage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: learnlanguage/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  static-apps-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax in photo-to-pdf and planner-app
+        run: |
+          for f in photo-to-pdf/*.js planner-app/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
