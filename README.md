@@ -8,6 +8,7 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
 [![Vite](https://img.shields.io/badge/Vite-Bundler-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-Unit_Tests-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![CI](https://github.com/Rasittekin18/web-applications-showcase/actions/workflows/ci.yml/badge.svg)](https://github.com/Rasittekin18/web-applications-showcase/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-MIT-0F172A?style=flat-square)](LICENSE)
 
 <br/>
