@@ -31,9 +31,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check JavaScript syntax in photo-to-pdf and planner-app
-        run: |
-          for f in photo-to-pdf/*.js planner-app/*.js; do
-            echo "Checking $f"
-            node --check "$f"
-          done
+      - name: Run static web apps syntax, asset link, and utility unit tests
+        run: node --test tests/static-apps.test.mjs
