@@ -43,23 +43,20 @@ Uygulamayı hemen test etmek için aşağıdaki linke tıklayabilirsiniz:
 
 Projeyi kendi bilgisayarınızda çalıştırmak isterseniz:
 
-1. Depoyu klonlayın:
+1. Depoyu klonlayın ve proje dizinine girin:
    ```bash
-   git clone https://github.com/Rasittekin18/learnlanguage.git
+   git clone https://github.com/Rasittekin18/web-applications-showcase.git
+   cd web-applications-showcase/learnlanguage
    ```
-2. Proje dizinine girin:
-   ```bash
-   cd learnlanguage
-   ```
-3. Gerekli paketleri yükleyin:
+2. Gerekli paketleri yükleyin:
    ```bash
    npm install
    ```
-4. Testleri çalıştırın:
+3. Testleri çalıştırın:
    ```bash
    npm run test
    ```
-5. Geliştirme sunucusunu başlatın:
+4. Geliştirme sunucusunu başlatın:
    ```bash
    npm run dev
    ```

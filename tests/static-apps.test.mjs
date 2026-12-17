@@ -141,3 +141,12 @@ test('Planner app_common GTK helpers: XSS escaping, luminance check, and profile
   assert.equal(GTK.getProfileDisplayName(saved), 'Raşit Tekin');
   assert.equal(GTK.getProfileInitials(saved), 'RT');
 });
+
+test('learnlanguage package scripts and README monorepo clone link are valid', () => {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'learnlanguage', 'package.json'), 'utf8'));
+  for (const script of ['dev', 'build', 'lint', 'test']) {
+    assert.ok(pkg.scripts?.[script], `Missing script "${script}" in learnlanguage/package.json`);
+  }
+  const readme = fs.readFileSync(path.join(ROOT, 'learnlanguage', 'README.md'), 'utf8');
+  assert.ok(readme.includes('web-applications-showcase.git'), 'learnlanguage/README.md should reference monorepo clone URL');
+});
