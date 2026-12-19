@@ -156,3 +156,15 @@ test('every showcase project directory includes a README.md', () => {
     assert.ok(fs.existsSync(path.join(ROOT, dir, 'README.md')), `Missing README.md in ${dir}`);
   }
 });
+
+test('planner-app firebase_sync.js keeps placeholder key and safe guest fallback', () => {
+  const syncSrc = fs.readFileSync(path.join(ROOT, 'planner-app', 'firebase_sync.js'), 'utf8');
+  assert.ok(
+    syncSrc.includes('YOUR_FIREBASE_API_KEY'),
+    'planner-app/firebase_sync.js must keep sanitized placeholder fallback'
+  );
+  assert.ok(
+    syncSrc.includes('window.firebaseConfigured'),
+    'planner-app/firebase_sync.js must expose window.firebaseConfigured flag'
+  );
+});
