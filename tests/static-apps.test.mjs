@@ -153,7 +153,8 @@ test('learnlanguage package scripts and README monorepo clone link are valid', (
 
 test('every showcase project directory includes a README.md', () => {
   for (const dir of ['learnlanguage', 'photo-to-pdf', 'planner-app', 'planner-app-showcase']) {
-    assert.ok(fs.existsSync(path.join(ROOT, dir, 'README.md')), `Missing README.md in ${dir}`);
+    const entries = fs.readdirSync(path.join(ROOT, dir));
+    assert.ok(entries.includes('README.md'), `Missing exact-case README.md in ${dir}`);
   }
 });
 
